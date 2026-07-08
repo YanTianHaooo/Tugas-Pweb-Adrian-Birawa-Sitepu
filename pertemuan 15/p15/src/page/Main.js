@@ -1,0 +1,41 @@
+import React, { Fragment, useState } from 'react';
+import Catalog from '../component/Catalog';
+
+function Main() {
+  const [keyword, setKeyword] = useState('');
+
+  return (
+    <Fragment>
+      <div>
+        <section className="row">
+          <div className="col-12">
+            <input
+              className="form-control form-control-lg"
+              type="text"
+              placeholder="Search"
+              id="keyword"
+              name="search"
+              value={keyword}
+              onChange={(event) => setKeyword(event.target.value)}
+            />
+          </div>
+          <div className="col-12 mt-3">
+            <div className="form-check form-check-inline">
+              <input
+                className="form-check-input"
+                type="radio"
+                name="filter"
+                id="byName"
+                defaultChecked
+              />
+              <label className="form-check-label" htmlFor="byName"> Title </label>
+            </div>
+          </div>
+        </section>
+      </div>
+      <Catalog />
+    </Fragment>
+  );
+}
+
+export default Main;
